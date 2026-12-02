@@ -63,19 +63,19 @@ if errorlevel 1 (
 )
 popd
 if not exist "%OUTPUT%" mkdir "%OUTPUT%"
-if not exist "%BUILD%\single-exe\RRS Launcher.exe" (
- if not exist "%OUTPUT%\RRS Launcher.exe" (
+if not exist "%BUILD%\single-exe\RRS-launcher.exe" (
+ if not exist "%OUTPUT%\RRS-launcher.exe" (
   echo ERROR: RRS Launcher.exe was not created.
   goto failed
  )
 )
-if exist "%BUILD%\single-exe\RRS Launcher.exe" (
- copy /y "%BUILD%\single-exe\RRS Launcher.exe" "%OUTPUT%\RRS Launcher.exe" >nul
+if exist "%BUILD%\single-exe\RRS-launcher.exe" (
+ copy /y "%BUILD%\single-exe\RRS-launcher.exe" "%OUTPUT%\RRS-launcher.exe" >nul
  if errorlevel 1 goto failed
 )
-for %%F in ("%OUTPUT%\RRS Launcher.exe") do echo EXE size: %%~zF bytes
+for %%F in ("%OUTPUT%\RRS-launcher.exe") do echo EXE size: %%~zF bytes
 echo.
-echo BUILD COMPLETE: %OUTPUT%\RRS Launcher.exe
+echo BUILD COMPLETE: %OUTPUT%\RRS-launcher.exe
 echo Add-on archive extraction still requires 7z.exe from PATH or configured locations.
 pause
 exit /b 0

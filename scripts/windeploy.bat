@@ -10,15 +10,15 @@ if "%1"=="" (
 )
 
 set "BIN_DIR=%~f1"
-if not exist "%BIN_DIR%\RRS Launcher.exe" (
- echo ERROR: RRS Launcher.exe not found in %BIN_DIR%
+if not exist "%BIN_DIR%\RRS-launcher.exe" (
+ echo ERROR: RRS-launcher.exe not found in %BIN_DIR%
  exit /b 1
 )
 
 echo Deploying Qt runtime for RRS Launcher...
 echo Target: %BIN_DIR%
 
-windeployqt "%BIN_DIR%\RRS Launcher.exe"
+windeployqt "%BIN_DIR%\RRS-launcher.exe"
 if errorlevel 1 (
  echo ERROR: windeployqt failed.
  pause
