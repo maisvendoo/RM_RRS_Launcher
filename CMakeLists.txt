@@ -17,7 +17,7 @@ file(WRITE "${RRS_QRC}" "<RCC>\n")
 file(APPEND "${RRS_QRC}" " <qresource prefix=\"/icons\"><file alias=\"rrs_launcher.png\">${CMAKE_CURRENT_SOURCE_DIR}/rrs_launcher.png</file></qresource>\n")
 file(APPEND "${RRS_QRC}" "</RCC>\n")
 
-qt_add_executable(RRSLauncher WIN32
+qt_add_executable(RRSLauncher
   main.cpp
   SimulatorContentScanner.cpp
   ConfigXml.cpp
