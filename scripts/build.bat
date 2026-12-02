@@ -83,6 +83,14 @@ if not exist "%PARENT%\cfg" (
 ) else (
  echo cfg already exists at %PARENT%\cfg
 )
+
+echo [4/4] Deploy Qt runtime...
+windeployqt "%OUTPUT%\RRS-launcher.exe" >nul 2>&1
+if errorlevel 1 (
+ echo WARNING: windeployqt failed. Qt DLLs may be missing.
+) else (
+ echo Qt runtime deployed to %OUTPUT%
+)
 echo.
 echo BUILD COMPLETE: %OUTPUT%\RRS-launcher.exe
 echo Add-on archive extraction still requires 7z.exe from PATH or configured locations.
