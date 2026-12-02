@@ -8,6 +8,7 @@ set "QT_DIR=C:\Qt\6.8.0\mingw_64"
 set "MINGW=C:\Qt\Tools\mingw1310_64\bin"
 set "NINJA=C:\Qt\Tools\Ninja"
 for %%I in ("%~dp0..") do set "ROOT=%%~fI"
+for %%I in ("%~dp0..\..") do set "PARENT=%%~fI"
 if not exist "%ROOT%\CMakeLists.txt" (
  echo ERROR: CMakeLists.txt was not found next to this BAT file.
  goto failed
@@ -74,6 +75,14 @@ if exist "%BUILD%\single-exe\RRS-launcher.exe" (
  if errorlevel 1 goto failed
 )
 for %%F in ("%OUTPUT%\RRS-launcher.exe") do echo EXE size: %%~zF bytes
+echo.
+echo [3/3] Deploy cfg...
+if not exist "%PARENT%\cfg" (
+ xcopy /y /e /i "%ROOT%\cfg" "%PARENT%\cfg" >nul
+ echo cfg deployed to %PARENT%\cfg
+) else (
+ echo cfg already exists at %PARENT%\cfg
+)
 echo.
 echo BUILD COMPLETE: %OUTPUT%\RRS-launcher.exe
 echo Add-on archive extraction still requires 7z.exe from PATH or configured locations.
