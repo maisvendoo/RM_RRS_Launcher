@@ -1,12 +1,15 @@
-cmake_minimum_required(VERSION 3.21)
+cmake_minimum_required(VERSION 3.29)
 project(RRSLauncher VERSION 1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+include(cmake/BuildConfiguration.cmake)
+
+set(CMAKE_AUTOMOC ON)
+
 find_package(Qt6 6.8 REQUIRED COMPONENTS Widgets Gui OpenGL OpenGLWidgets Xml Network Concurrent)
-qt_standard_project_setup()
 
 # Launcher icon resource. The 3D preview uses OpenGL.
 set(RRS_QRC "${CMAKE_CURRENT_BINARY_DIR}/rrs_launcher.qrc")
@@ -32,5 +35,5 @@ target_link_options(RRSLauncher PRIVATE $<$<CONFIG:Release>:-s>)
 set_target_properties(RRSLauncher PROPERTIES
   WIN32_EXECUTABLE TRUE
   OUTPUT_NAME "RRS Launcher"
-  RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/single-exe"
+  RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/../bin"
 )

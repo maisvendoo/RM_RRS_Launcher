@@ -5,19 +5,18 @@ title RRS Launcher - Release Build
 
 rem Adjust these paths if your Qt/MinGW/Ninja installation differs.
 set "QT_DIR=C:\Qt\6.8.0\mingw_64"
-set "MINGW=C:\Qt\Tools\mingw1510_64\bin"
+set "MINGW=C:\Qt\Tools\mingw1310_64\bin"
 set "NINJA=C:\Qt\Tools\Ninja"
-for %%I in ("%~dp0.") do set "ROOT=%%~fI"
+for %%I in ("%~dp0..") do set "ROOT=%%~fI"
 if not exist "%ROOT%\CMakeLists.txt" (
  echo ERROR: CMakeLists.txt was not found next to this BAT file.
  goto failed
 )
 set "BUILD=%ROOT%\build-release"
-set "OUTPUT=%ROOT%\single-exe"
+set "OUTPUT=%ROOT%\bin"
 
-rem Remove stale build products so the updated .ico is always embedded into the EXE.
+rem Remove stale build products.
 if exist "%BUILD%" rmdir /s /q "%BUILD%"
-if exist "%OUTPUT%\RRS Launcher.exe" del /f /q "%OUTPUT%\RRS Launcher.exe"
 
 echo ==========================================
 echo   RRS Launcher - Release Build
@@ -41,7 +40,7 @@ if errorlevel 1 (
  goto failed
 )
 set "PATH=%MINGW%;%NINJA%;%QT_DIR%\bin;%PATH%"
-echo [1/2] Clean configure: embed the current Windows icon resource...
+echo [1/2] Configure...
 if not exist "%BUILD%" mkdir "%BUILD%"
 pushd "%BUILD%"
 cmake -G Ninja ^
@@ -56,7 +55,7 @@ if errorlevel 1 (
 )
 
 echo.
-echo [2/2] Build single executable...
+echo [2/2] Build...
 cmake --build . --parallel 8
 if errorlevel 1 (
  popd
@@ -65,15 +64,18 @@ if errorlevel 1 (
 popd
 if not exist "%OUTPUT%" mkdir "%OUTPUT%"
 if not exist "%BUILD%\single-exe\RRS Launcher.exe" (
- echo ERROR: RRS Launcher.exe was not created.
- goto failed
+ if not exist "%OUTPUT%\RRS Launcher.exe" (
+  echo ERROR: RRS Launcher.exe was not created.
+  goto failed
+ )
 )
-copy /y "%BUILD%\single-exe\RRS Launcher.exe" "%OUTPUT%\RRS Launcher.exe" >nul
-if errorlevel 1 goto failed
+if exist "%BUILD%\single-exe\RRS Launcher.exe" (
+ copy /y "%BUILD%\single-exe\RRS Launcher.exe" "%OUTPUT%\RRS Launcher.exe" >nul
+ if errorlevel 1 goto failed
+)
 for %%F in ("%OUTPUT%\RRS Launcher.exe") do echo EXE size: %%~zF bytes
 echo.
 echo BUILD COMPLETE: %OUTPUT%\RRS Launcher.exe
-echo.
 echo Add-on archive extraction still requires 7z.exe from PATH or configured locations.
 pause
 exit /b 0

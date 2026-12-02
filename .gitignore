@@ -23,9 +23,13 @@ plugins/
 *.cache*
 *.vs*
 
-# Каталоги сборки (scripts/build_linux.sh, scripts/build_docker.sh)
+# Каталоги сборки
 .deps/
 dist/
 
 # Служебные скрипты и логи проверки запуска в контейнере
 .verify/
+
+# Устаревшая статическая сборка
+single-exe/
+build-static-release/
