@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-find_package(Qt6 6.12 REQUIRED COMPONENTS Widgets Gui OpenGL OpenGLWidgets Xml Network Concurrent)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Widgets Gui OpenGL OpenGLWidgets Xml Network Concurrent)
 qt_standard_project_setup()
 
 # Launcher icon resource. The 3D preview uses OpenGL.
@@ -28,8 +28,7 @@ target_link_libraries(RRSLauncher PRIVATE
   Qt6::Widgets Qt6::Gui Qt6::OpenGL Qt6::OpenGLWidgets Qt6::Xml Qt6::Network Qt6::Concurrent
   dxgi Version Crypt32
 )
-qt_import_plugins(RRSLauncher INCLUDE_BY_TYPE platforms Qt6::QWindowsIntegrationPlugin)
-target_link_options(RRSLauncher PRIVATE -static -static-libgcc -static-libstdc++ $<$<CONFIG:Release>:-s>)
+target_link_options(RRSLauncher PRIVATE $<$<CONFIG:Release>:-s>)
 set_target_properties(RRSLauncher PROPERTIES
   WIN32_EXECUTABLE TRUE
   OUTPUT_NAME "RRS Launcher"
