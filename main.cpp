@@ -2351,6 +2351,10 @@ static bool saveMultiplayerServers(const QString &path, const QList<SavedMultipl
 
 int main(int argc, char *argv[])
 {
+    // В статической сборке Qt ресурсы должны быть явно зарегистрированы:
+    // иначе QRC-объект может не попасть в итоговый EXE при линковке.
+    Q_INIT_RESOURCE(rrs_launcher);
+
     QApplication app(argc, argv);
     LauncherLiveTranslationFilter liveTranslationFilter;
     app.installEventFilter(&liveTranslationFilter);

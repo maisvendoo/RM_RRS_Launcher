@@ -17,7 +17,7 @@ file(WRITE "${RRS_QRC}" "<RCC>\n")
 file(APPEND "${RRS_QRC}" " <qresource prefix=\"/icons\"><file alias=\"rrs_launcher.png\">${CMAKE_CURRENT_SOURCE_DIR}/rrs_launcher.png</file></qresource>\n")
 file(APPEND "${RRS_QRC}" "</RCC>\n")
 
-qt_add_executable(RRSLauncher
+qt_add_executable(RRSLauncher WIN32
   main.cpp
   SimulatorContentScanner.cpp
   ConfigXml.cpp
@@ -31,7 +31,7 @@ target_link_libraries(RRSLauncher PRIVATE
   Qt6::Widgets Qt6::Gui Qt6::OpenGL Qt6::OpenGLWidgets Qt6::Xml Qt6::Network Qt6::Concurrent
   dxgi Version Crypt32
 )
-target_link_options(RRSLauncher PRIVATE $<$<CONFIG:Release>:-s>)
+target_link_options(RRSLauncher PRIVATE -static-libgcc -static-libstdc++ $<$<CONFIG:Release>:-s>)
 set_target_properties(RRSLauncher PROPERTIES
   WIN32_EXECUTABLE TRUE
   OUTPUT_NAME "RRS-launcher"
