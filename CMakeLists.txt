@@ -34,6 +34,5 @@ target_link_libraries(RRSLauncher PRIVATE
 target_link_options(RRSLauncher PRIVATE -static-libgcc -static-libstdc++ $<$<CONFIG:Release>:-s>)
 set_target_properties(RRSLauncher PROPERTIES
   WIN32_EXECUTABLE TRUE
-  OUTPUT_NAME "RRS-launcher"
   RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/../bin"
 )
